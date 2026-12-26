@@ -1,0 +1,17 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (datos privados)
+.env
+.env.local
+
+# Archivos generados
+dist/
+coverage/
+
+# Logs
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
