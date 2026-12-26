@@ -3,7 +3,8 @@ node_modules/
 
 # Variables de entorno (datos privados)
 .env
-.env.local
+.env.*
+!.env.example
 
 # Archivos generados
 dist/
