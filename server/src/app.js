@@ -1,6 +1,8 @@
 const express = require('express');
 
 const routes = require('./routes');
+const notFound = require('./middlewares/notFound');
+const errorHandler = require('./middlewares/errorHandler');
 
 const app = express();
 
@@ -9,5 +11,11 @@ app.use(express.json());
 
 // Todas las rutas de la API empiezan con /api
 app.use('/api', routes);
+
+// Si ninguna ruta coincidió: 404
+app.use(notFound);
+
+// Manejo de errores: siempre al final
+app.use(errorHandler);
 
 module.exports = app;
