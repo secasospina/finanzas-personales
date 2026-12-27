@@ -2,6 +2,7 @@ const pool = require('../db');
 const AppError = require('../utils/AppError');
 const { isValidUuid } = require('../utils/validators');
 const { currentMonth, isValidDate, isValidMonth, monthRange } = require('../utils/dates');
+const { toCsv } = require('../utils/csv');
 
 const TYPES = ['income', 'expense']; // ingreso, egreso
 const MAX_AMOUNT = 1_000_000_000_000; // un billón de pesos: tope de seguridad
@@ -209,4 +210,45 @@ async function remove(userId, id) {
   if (rowCount === 0) throw new AppError(404, NOT_FOUND_MESSAGE);
 }
 
-module.exports = { list, create, update, remove, TYPES, MAX_AMOUNT };
+const TYPE_LABELS = { income: 'Ingreso', expense: 'Egreso' };
+const GROUP_LABELS = { needs: 'Necesidades', wants: 'Gustos', savings: 'Ahorro y deudas' };
+
+// Columnas del archivo, con encabezados en español
+const CSV_COLUMNS = [
+  { header: 'Fecha', value: (t) => t.transaction_date },
+  { header: 'Tipo', value: (t) => TYPE_LABELS[t.type] },
+  { header: 'Monto', value: (t) => t.amount },
+  { header: 'Fuente o categoría', value: (t) => t.income_source_name ?? t.category_name },
+  { header: 'Grupo', value: (t) => GROUP_LABELS[t.budget_group] ?? '' },
+  { header: 'Gasto fijo', value: (t) => (t.type === 'expense' ? (t.is_fixed ? 'Sí' : 'No') : '') },
+  { header: 'Nota', value: (t) => t.note },
+];
+
+// Exporta los movimientos a CSV: los de un mes ('YYYY-MM') o, sin mes, todos
+async function exportCsv(userId, { month } = {}) {
+  const params = [userId];
+  let dateFilter = '';
+
+  if (month !== undefined) {
+    if (!isValidMonth(month)) {
+      throw new AppError(400, 'El mes debe tener el formato AAAA-MM');
+    }
+    const { start, end } = monthRange(month);
+    params.push(start, end);
+    dateFilter = 'AND t.transaction_date >= $2 AND t.transaction_date < $3';
+  }
+
+  const { rows } = await pool.query(
+    `${SELECT_TRANSACTION}
+     WHERE t.user_id = $1 AND t.deleted_at IS NULL ${dateFilter}
+     ORDER BY t.transaction_date, t.created_at`,
+    params
+  );
+
+  return {
+    filename: month ? `movimientos-${month}.csv` : 'movimientos.csv',
+    content: toCsv(rows, CSV_COLUMNS),
+  };
+}
+
+module.exports = { list, create, update, remove, exportCsv, TYPES, MAX_AMOUNT };

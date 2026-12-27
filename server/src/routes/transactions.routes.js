@@ -14,6 +14,17 @@ router.get('/', async (req, res) => {
   res.json(result);
 });
 
+// GET /api/transactions/export?month=AAAA-MM: descarga los movimientos en CSV (sin mes, todos)
+router.get('/export', async (req, res) => {
+  const { filename, content } = await transactionsService.exportCsv(req.userId, {
+    month: req.query.month,
+  });
+
+  res.set('Content-Type', 'text/csv; charset=utf-8');
+  res.set('Content-Disposition', `attachment; filename="${filename}"`);
+  res.send(content);
+});
+
 // POST /api/transactions: registra un ingreso o un egreso
 router.post('/', async (req, res) => {
   const transaction = await transactionsService.create(req.userId, req.body);
