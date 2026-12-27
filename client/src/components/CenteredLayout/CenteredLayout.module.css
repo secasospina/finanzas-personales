@@ -1,0 +1,12 @@
+.container {
+  display: grid;
+  min-height: 100vh; /* navegadores antiguos */
+  min-height: 100dvh; /* descuenta las barras del navegador del celular */
+  place-items: center;
+  padding: var(--space-md);
+}
+
+.content {
+  width: 100%;
+  max-width: 400px;
+}

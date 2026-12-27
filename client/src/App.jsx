@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router';
 
+import CenteredLayout from './components/CenteredLayout/CenteredLayout.jsx';
 import Layout from './components/Layout/Layout.jsx';
 import CategoriesPage from './pages/CategoriesPage.jsx';
 import IncomeSourcesPage from './pages/IncomeSourcesPage.jsx';
@@ -15,9 +16,14 @@ function App() {
       {/* La dirección principal lleva al resumen */}
       <Route path="/" element={<Navigate to="/resumen" replace />} />
 
-      {/* Pantallas sin menú */}
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/registro" element={<RegisterPage />} />
+      {/* Pantallas sin menú: una tarjeta centrada */}
+      <Route element={<CenteredLayout />}>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/registro" element={<RegisterPage />} />
+
+        {/* Cualquier otra dirección */}
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
 
       {/* Pantallas con menú: comparten el Layout */}
       <Route element={<Layout />}>
@@ -26,9 +32,6 @@ function App() {
         <Route path="/fuentes" element={<IncomeSourcesPage />} />
         <Route path="/categorias" element={<CategoriesPage />} />
       </Route>
-
-      {/* Cualquier otra dirección */}
-      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }

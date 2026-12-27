@@ -1,0 +1,41 @@
+/* Paleta y medidas de la app: para cambiar el estilo general, se edita aquí */
+:root {
+  /* Color principal: lavanda */
+  --color-primary: #5b4b9a; /* botones, enlaces y texto destacado */
+  --color-primary-dark: #483a7d; /* botón con el cursor encima */
+  --color-primary-soft: #e0daf5; /* pastel: solo para fondos */
+
+  /* Fondos, bordes y textos */
+  --color-background: #f9f8fd;
+  --color-surface: #ffffff;
+  --color-border: #e4e0f0;
+  --color-border-input: #857ca8;
+  --color-text: #23272f;
+  --color-text-muted: #5c6370;
+
+  /* Significado */
+  --color-income: #1e7145;
+  --color-expense: #b3373f;
+  --color-error: #b3373f;
+
+  /* Tipografía */
+  --font-family: system-ui, sans-serif;
+  --font-size-sm: 0.8125rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.5rem;
+
+  /* Espacios */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  /* Bordes redondeados */
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+
+  /* Medidas del menú */
+  --nav-height: 4rem; /* alto en celular */
+  --nav-width: 220px; /* ancho en computador */
+}

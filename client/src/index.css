@@ -1,19 +1,35 @@
-/* Estilos globales mínimos: la base visual se define en el paso 2B */
-:root {
-  --nav-height: 4rem; /* alto del menú en celular */
-  --nav-width: 220px; /* ancho del menú en computador */
-}
+@import './styles/variables.css';
 
+/* Estilos globales: aplican a toda la app */
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
   line-height: 1.5;
 }
 
-main {
-  padding: 1rem;
+h1 {
+  margin: 0 0 var(--space-md);
+  font-size: var(--font-size-lg);
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+/* Contorno visible al navegar con el teclado */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }

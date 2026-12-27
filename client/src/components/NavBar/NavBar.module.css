@@ -5,25 +5,29 @@
   bottom: 0;
   left: 0;
   display: flex;
+  gap: var(--space-xs);
   height: var(--nav-height);
-  background: #fff;
-  border-top: 1px solid #ddd;
+  padding: var(--space-sm) var(--space-xs);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
 }
 
 .link {
   display: flex;
-  flex: 1;
+  flex: 1 1 auto;
   align-items: center;
   justify-content: center;
-  color: #555;
-  font-size: 0.8125rem;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
   text-decoration: none;
 }
 
 /* Enlace de la pantalla actual */
 .link[aria-current='page'] {
-  color: #111;
-  font-weight: 700;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 600;
 }
 
 /* Desde 768px: menú a la izquierda */
@@ -34,15 +38,15 @@
     flex-direction: column;
     width: var(--nav-width);
     height: auto;
-    padding: 1rem;
+    padding: var(--space-md);
     border-top: 0;
-    border-right: 1px solid #ddd;
+    border-right: 1px solid var(--color-border);
   }
 
   .link {
     flex: none;
     justify-content: flex-start;
     padding: 0.75rem;
-    font-size: 1rem;
+    font-size: var(--font-size-md);
   }
 }

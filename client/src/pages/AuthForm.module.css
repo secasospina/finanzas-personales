@@ -1,0 +1,6 @@
+/* Estilos que comparten el inicio de sesión y el registro */
+.form {
+  display: grid;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
