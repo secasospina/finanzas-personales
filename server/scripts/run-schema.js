@@ -1,9 +1,15 @@
-// Crea las tablas ejecutando sql/schema.sql en la base de datos del .env
-// Uso: npm run db:schema
-require('dotenv').config();
+// Crea las tablas ejecutando sql/schema.sql en la base de datos indicada
+// Uso:
+//   npm run db:schema       -> usa .env (producción)
+//   npm run db:schema:test  -> usa .env.test (pruebas)
+const path = require('node:path');
+
+// El archivo de variables llega como argumento; por defecto, .env
+const envFile = process.argv[2] || '.env';
+require('dotenv').config({ path: path.join(__dirname, '..', envFile), quiet: true });
+console.log(`Usando las variables de ${envFile}`);
 
 const fs = require('node:fs');
-const path = require('node:path');
 const pool = require('../src/db');
 
 async function runSchema() {

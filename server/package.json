@@ -7,6 +7,7 @@
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "db:schema": "node scripts/run-schema.js",
+    "db:schema:test": "node scripts/run-schema.js .env.test",
     "test": "jest --runInBand"
   },
   "keywords": [],
