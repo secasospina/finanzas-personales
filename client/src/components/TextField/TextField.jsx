@@ -2,11 +2,11 @@ import { useId } from 'react';
 
 import styles from './TextField.module.css';
 
-// Campo de formulario: etiqueta + input + mensaje de error (opcional)
-function TextField({ label, error, ...props }) {
-  // Identificador único para conectar la etiqueta y el error con el input
+// Campo de formulario: etiqueta + input + ayuda y error (opcionales)
+function TextField({ label, hint, error, ...props }) {
+  // Identificador único para conectar la etiqueta y los mensajes con el input
   const id = useId();
-  const errorId = `${id}-error`;
+  const messageId = `${id}-message`;
 
   return (
     <div className={styles.field}>
@@ -15,12 +15,13 @@ function TextField({ label, error, ...props }) {
         id={id}
         className={styles.input}
         aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errorId : undefined}
+        aria-describedby={error || hint ? messageId : undefined}
         {...props}
       />
-      {error && (
-        <p id={errorId} className={styles.error}>
-          {error}
+      {/* Si hay un error, reemplaza la ayuda */}
+      {(error || hint) && (
+        <p id={messageId} className={error ? styles.error : styles.hint}>
+          {error || hint}
         </p>
       )}
     </div>

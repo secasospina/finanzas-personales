@@ -1,0 +1,14 @@
+.alert {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+}
+
+.error {
+  background: var(--color-error-soft);
+  color: var(--color-error);
+}
+
+.success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}

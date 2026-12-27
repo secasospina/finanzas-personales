@@ -17,6 +17,9 @@
   --color-income: #1e7145;
   --color-expense: #b3373f;
   --color-error: #b3373f;
+  --color-error-soft: #fbe9ea;
+  --color-success: #1e7145;
+  --color-success-soft: #e0f2e7;
 
   /* Tipografía */
   --font-family: system-ui, sans-serif;

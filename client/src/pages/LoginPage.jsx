@@ -1,11 +1,16 @@
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 
+import Alert from '../components/Alert/Alert.jsx';
 import Button from '../components/Button/Button.jsx';
 import TextField from '../components/TextField/TextField.jsx';
 import styles from './AuthForm.module.css';
 
 function LoginPage() {
-  // Evita que el navegador recargue la página. En el paso 3 se conecta con la API
+  // Correo de la cuenta recién creada, si el usuario viene del registro
+  const { state } = useLocation();
+  const registeredEmail = state?.registeredEmail;
+
+  // Evita que el navegador recargue la página. En el paso 3B se conecta con la API
   function handleSubmit(event) {
     event.preventDefault();
   }
@@ -14,7 +19,17 @@ function LoginPage() {
     <>
       <h1>Iniciar sesión</h1>
       <form className={styles.form} onSubmit={handleSubmit}>
-        <TextField label="Correo" type="email" name="email" autoComplete="email" required />
+        {registeredEmail && (
+          <Alert variant="success">Tu cuenta quedó creada. Ya puedes iniciar sesión.</Alert>
+        )}
+        <TextField
+          label="Correo"
+          type="email"
+          name="email"
+          autoComplete="email"
+          defaultValue={registeredEmail}
+          required
+        />
         <TextField
           label="Contraseña"
           type="password"

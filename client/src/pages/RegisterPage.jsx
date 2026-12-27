@@ -1,29 +1,56 @@
-import { Link } from 'react-router';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router';
 
+import Alert from '../components/Alert/Alert.jsx';
 import Button from '../components/Button/Button.jsx';
 import TextField from '../components/TextField/TextField.jsx';
+import { register } from '../services/auth.js';
 import styles from './AuthForm.module.css';
 
 function RegisterPage() {
-  // Evita que el navegador recargue la página. En el paso 3 se conecta con la API
-  function handleSubmit(event) {
-    event.preventDefault();
+  const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const navigate = useNavigate();
+
+  async function handleSubmit(event) {
+    event.preventDefault(); // evita que el navegador recargue la página
+
+    // Lee los campos por su "name": { name, email, password }
+    const values = Object.fromEntries(new FormData(event.currentTarget));
+
+    setError('');
+    setIsSubmitting(true);
+
+    try {
+      const user = await register(values);
+
+      // Lleva al inicio de sesión y le pasa el correo de la cuenta nueva
+      navigate('/login', { replace: true, state: { registeredEmail: user.email } });
+    } catch (err) {
+      setError(err.message);
+      setIsSubmitting(false);
+    }
   }
 
   return (
     <>
       <h1>Crear cuenta</h1>
       <form className={styles.form} onSubmit={handleSubmit}>
-        <TextField label="Nombre" name="name" autoComplete="name" required />
+        {error && <Alert>{error}</Alert>}
+        <TextField label="Nombre" name="name" autoComplete="name" maxLength={100} required />
         <TextField label="Correo" type="email" name="email" autoComplete="email" required />
         <TextField
           label="Contraseña"
+          hint="Mínimo 8 caracteres"
           type="password"
           name="password"
           autoComplete="new-password"
+          minLength={8}
           required
         />
-        <Button type="submit">Crear cuenta</Button>
+        <Button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Creando cuenta…' : 'Crear cuenta'}
+        </Button>
       </form>
       <p>
         ¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link>
