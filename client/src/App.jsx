@@ -1,42 +1,35 @@
-import { useEffect, useState } from 'react';
+import { Navigate, Route, Routes } from 'react-router';
 
-// Mensaje que se muestra según el estado de la conexión
-const MESSAGES = {
-  loading: 'Conectando con el servidor…',
-  connected: 'Conectado con el servidor',
-  error: 'No hay conexión con el servidor',
-};
+import Layout from './components/Layout/Layout.jsx';
+import CategoriesPage from './pages/CategoriesPage.jsx';
+import IncomeSourcesPage from './pages/IncomeSourcesPage.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
+import RegisterPage from './pages/RegisterPage.jsx';
+import SummaryPage from './pages/SummaryPage.jsx';
+import TransactionsPage from './pages/TransactionsPage.jsx';
 
 function App() {
-  const [status, setStatus] = useState('loading');
-
-  // Al cargar la página, pregunta a la API si está funcionando
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function checkHealth() {
-      try {
-        const response = await fetch('/api/health', { signal: controller.signal });
-
-        // fetch no falla con respuestas 4xx o 5xx: hay que revisar response.ok
-        setStatus(response.ok ? 'connected' : 'error');
-      } catch (error) {
-        // Cancelar la petición no es un error de conexión
-        if (error.name !== 'AbortError') setStatus('error');
-      }
-    }
-
-    checkHealth();
-
-    // Limpieza: cancela la petición si el componente se desmonta
-    return () => controller.abort();
-  }, []);
-
   return (
-    <main>
-      <h1>Finanzas personales</h1>
-      <p role="status">{MESSAGES[status]}</p>
-    </main>
+    <Routes>
+      {/* La dirección principal lleva al resumen */}
+      <Route path="/" element={<Navigate to="/resumen" replace />} />
+
+      {/* Pantallas sin menú */}
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/registro" element={<RegisterPage />} />
+
+      {/* Pantallas con menú: comparten el Layout */}
+      <Route element={<Layout />}>
+        <Route path="/resumen" element={<SummaryPage />} />
+        <Route path="/movimientos" element={<TransactionsPage />} />
+        <Route path="/fuentes" element={<IncomeSourcesPage />} />
+        <Route path="/categorias" element={<CategoriesPage />} />
+      </Route>
+
+      {/* Cualquier otra dirección */}
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
   );
 }
 

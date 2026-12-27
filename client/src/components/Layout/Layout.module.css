@@ -1,0 +1,12 @@
+/* Celular: espacio abajo para que el menú no tape el contenido */
+.content {
+  padding-bottom: calc(var(--nav-height) + 1rem);
+}
+
+/* Desde 768px: el espacio pasa a la izquierda */
+@media (min-width: 768px) {
+  .content {
+    margin-left: var(--nav-width);
+    padding: 2rem;
+  }
+}

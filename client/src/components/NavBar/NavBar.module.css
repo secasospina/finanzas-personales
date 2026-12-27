@@ -1,0 +1,48 @@
+/* Base: celular, menú fijo abajo */
+.nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  height: var(--nav-height);
+  background: #fff;
+  border-top: 1px solid #ddd;
+}
+
+.link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+/* Enlace de la pantalla actual */
+.link[aria-current='page'] {
+  color: #111;
+  font-weight: 700;
+}
+
+/* Desde 768px: menú a la izquierda */
+@media (min-width: 768px) {
+  .nav {
+    top: 0;
+    right: auto;
+    flex-direction: column;
+    width: var(--nav-width);
+    height: auto;
+    padding: 1rem;
+    border-top: 0;
+    border-right: 1px solid #ddd;
+  }
+
+  .link {
+    flex: none;
+    justify-content: flex-start;
+    padding: 0.75rem;
+    font-size: 1rem;
+  }
+}
