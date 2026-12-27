@@ -4,6 +4,7 @@ const jwt = require('jsonwebtoken');
 const pool = require('../db');
 const AppError = require('../utils/AppError');
 const { isValidEmail } = require('../utils/validators');
+const { createDefaultCategories } = require('./categories.service');
 
 // Rondas de cifrado de bcrypt: 10 por defecto; en las pruebas se usan menos para ir más rápido
 const DEFAULT_SALT_ROUNDS = 10;
@@ -48,7 +49,7 @@ function validateRegisterInput({ name, email, password } = {}) {
   return { name: name.trim(), email: normalizedEmail, password };
 }
 
-// Crea el usuario y sus metas 50/30/20 por defecto en una sola transacción
+// Crea el usuario, sus metas 50/30/20 y sus categorías por defecto en una sola transacción
 async function register(input) {
   const { name, email, password } = validateRegisterInput(input);
   const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
@@ -66,6 +67,7 @@ async function register(input) {
     const user = rows[0];
 
     await client.query('INSERT INTO goals (user_id) VALUES ($1)', [user.id]);
+    await createDefaultCategories(client, user.id);
 
     await client.query('COMMIT');
     return user;
