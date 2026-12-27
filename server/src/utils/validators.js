@@ -15,4 +15,11 @@ function isValidEmail(email) {
   return EMAIL_REGEX.test(email);
 }
 
-module.exports = { isValidEmail };
+// Formato de un UUID (el tipo de id de nuestras tablas)
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isValidUuid(value) {
+  return typeof value === 'string' && UUID_REGEX.test(value);
+}
+
+module.exports = { isValidEmail, isValidUuid };
