@@ -1,4 +1,5 @@
 const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
 
 const pool = require('../db');
 const AppError = require('../utils/AppError');
@@ -8,6 +9,11 @@ const SALT_ROUNDS = 10;
 const PASSWORD_MIN_LENGTH = 8;
 const PASSWORD_MAX_BYTES = 72; // bcrypt ignora lo que pase de 72 bytes
 const UNIQUE_VIOLATION = '23505'; // código de PostgreSQL para valores repetidos
+const INVALID_CREDENTIALS = 'Correo o contraseña incorrectos';
+
+// Cifrado falso para comparar cuando el correo no existe: así el login
+// tarda lo mismo exista o no la cuenta (evita ataques de tiempo)
+const DUMMY_HASH = bcrypt.hashSync('contraseña-que-nadie-usa', SALT_ROUNDS);
 
 // Revisa y limpia los datos del registro; lanza AppError(400) si algo está mal
 function validateRegisterInput({ name, email, password } = {}) {
@@ -68,4 +74,66 @@ async function register(input) {
   }
 }
 
-module.exports = { register, validateRegisterInput };
+// Revisa que lleguen correo y contraseña; lanza AppError(400) si faltan
+function validateLoginInput({ email, password } = {}) {
+  if (typeof email !== 'string' || email.trim() === '') {
+    throw new AppError(400, 'El correo es obligatorio');
+  }
+  if (typeof password !== 'string' || password === '') {
+    throw new AppError(400, 'La contraseña es obligatoria');
+  }
+
+  return { email: email.trim().toLowerCase(), password };
+}
+
+// Crea un token firmado que identifica al usuario
+function createToken(userId) {
+  if (!process.env.JWT_SECRET) {
+    throw new Error('Falta la variable JWT_SECRET en el archivo .env');
+  }
+
+  return jwt.sign({}, process.env.JWT_SECRET, {
+    subject: userId,
+    expiresIn: process.env.JWT_EXPIRES_IN || '7d',
+  });
+}
+
+// Verifica las credenciales y devuelve el usuario (sin contraseña) y su token
+async function login(input) {
+  const { email, password } = validateLoginInput(input);
+
+  const { rows } = await pool.query(
+    'SELECT id, name, email, password_hash, created_at FROM users WHERE email = $1',
+    [email]
+  );
+  const user = rows[0];
+
+  // Siempre se compara, aunque el usuario no exista, para no revelar nada con el tiempo
+  const passwordMatches = await bcrypt.compare(password, user ? user.password_hash : DUMMY_HASH);
+
+  if (!user || !passwordMatches) {
+    throw new AppError(401, INVALID_CREDENTIALS);
+  }
+
+  const token = createToken(user.id);
+  const { password_hash: _passwordHash, ...publicUser } = user;
+
+  return { user: publicUser, token };
+}
+
+// Devuelve los datos del usuario que inició sesión
+async function getCurrentUser(userId) {
+  const { rows } = await pool.query(
+    'SELECT id, name, email, created_at FROM users WHERE id = $1',
+    [userId]
+  );
+
+  // El token es válido pero la cuenta ya no existe
+  if (!rows[0]) {
+    throw new AppError(401, 'Sesión inválida, inicia sesión de nuevo');
+  }
+
+  return rows[0];
+}
+
+module.exports = { register, login, getCurrentUser, validateRegisterInput, validateLoginInput };

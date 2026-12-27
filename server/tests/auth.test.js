@@ -87,3 +87,94 @@ describe('POST /api/auth/register', () => {
     expect(rows[0].total).toBe(0);
   });
 });
+
+describe('POST /api/auth/login', () => {
+  beforeEach(() => registerUser(validUser));
+
+  function login(data) {
+    return request(app).post('/api/auth/login').send(data);
+  }
+
+  it('responde 200 con el usuario y guarda el token en una cookie segura', async () => {
+    const res = await login({ email: 'SEBASTIAN@example.com', password: validUser.password });
+
+    expect(res.status).toBe(200);
+    expect(res.body.user).toMatchObject({ name: 'Sebastián', email: validUser.email });
+
+    const cookie = res.headers['set-cookie'][0];
+    expect(cookie).toMatch(/^token=/);
+    expect(cookie).toMatch(/HttpOnly/);
+    expect(cookie).toMatch(/SameSite=Lax/);
+  });
+
+  it('no devuelve el token ni la contraseña en el cuerpo', async () => {
+    const res = await login({ email: validUser.email, password: validUser.password });
+
+    expect(res.body).not.toHaveProperty('token');
+    expect(res.body.user).not.toHaveProperty('password_hash');
+  });
+
+  it('responde 401 con mensaje genérico si la contraseña es incorrecta', async () => {
+    const res = await login({ email: validUser.email, password: 'otra-clave-123' });
+
+    expect(res.status).toBe(401);
+    expect(res.body).toEqual({ error: 'Correo o contraseña incorrectos' });
+    expect(res.headers['set-cookie']).toBeUndefined();
+  });
+
+  it('responde el mismo 401 si el correo no existe', async () => {
+    const res = await login({ email: 'nadie@example.com', password: validUser.password });
+
+    expect(res.status).toBe(401);
+    expect(res.body).toEqual({ error: 'Correo o contraseña incorrectos' });
+  });
+
+  it('responde 400 si falta la contraseña', async () => {
+    const res = await login({ email: validUser.email });
+
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ error: 'La contraseña es obligatoria' });
+  });
+});
+
+describe('GET /api/auth/me (ruta protegida)', () => {
+  it('responde 401 si no hay sesión', async () => {
+    const res = await request(app).get('/api/auth/me');
+
+    expect(res.status).toBe(401);
+    expect(res.body).toEqual({ error: 'Debes iniciar sesión' });
+  });
+
+  it('devuelve el usuario cuando hay sesión', async () => {
+    const agent = request.agent(app); // guarda las cookies como un navegador
+    await agent.post('/api/auth/register').send(validUser);
+    await agent.post('/api/auth/login').send(validUser);
+
+    const res = await agent.get('/api/auth/me');
+
+    expect(res.status).toBe(200);
+    expect(res.body.user).toMatchObject({ name: 'Sebastián', email: validUser.email });
+    expect(res.body.user).not.toHaveProperty('password_hash');
+  });
+
+  it('rechaza un token falso', async () => {
+    const res = await request(app).get('/api/auth/me').set('Cookie', 'token=token-falso');
+
+    expect(res.status).toBe(401);
+    expect(res.body).toEqual({ error: 'Sesión inválida, inicia sesión de nuevo' });
+  });
+});
+
+describe('POST /api/auth/logout', () => {
+  it('borra la cookie y la sesión deja de funcionar', async () => {
+    const agent = request.agent(app);
+    await agent.post('/api/auth/register').send(validUser);
+    await agent.post('/api/auth/login').send(validUser);
+
+    const res = await agent.post('/api/auth/logout');
+    expect(res.status).toBe(204);
+
+    const me = await agent.get('/api/auth/me');
+    expect(me.status).toBe(401);
+  });
+});
