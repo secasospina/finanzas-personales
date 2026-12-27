@@ -5,7 +5,13 @@ const pool = require('../db');
 const AppError = require('../utils/AppError');
 const { isValidEmail } = require('../utils/validators');
 
-const SALT_ROUNDS = 10;
+// Rondas de cifrado de bcrypt: 10 por defecto; en las pruebas se usan menos para ir más rápido
+const DEFAULT_SALT_ROUNDS = 10;
+const configuredRounds = Number(process.env.BCRYPT_ROUNDS);
+const SALT_ROUNDS =
+  Number.isInteger(configuredRounds) && configuredRounds >= 4 && configuredRounds <= 15
+    ? configuredRounds
+    : DEFAULT_SALT_ROUNDS;
 const PASSWORD_MIN_LENGTH = 8;
 const PASSWORD_MAX_BYTES = 72; // bcrypt ignora lo que pase de 72 bytes
 const UNIQUE_VIOLATION = '23505'; // código de PostgreSQL para valores repetidos
