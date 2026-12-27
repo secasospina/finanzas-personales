@@ -4,6 +4,7 @@ const healthRoutes = require('./health.routes');
 const authRoutes = require('./auth.routes');
 const incomeSourcesRoutes = require('./incomeSources.routes');
 const categoriesRoutes = require('./categories.routes');
+const transactionsRoutes = require('./transactions.routes');
 
 const router = Router();
 
@@ -12,5 +13,6 @@ router.use('/health', healthRoutes);
 router.use('/auth', authRoutes);
 router.use('/income-sources', incomeSourcesRoutes);
 router.use('/categories', categoriesRoutes);
+router.use('/transactions', transactionsRoutes);
 
 module.exports = router;
