@@ -1,0 +1,47 @@
+/* Base: celular, arriba del contenido */
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* impide que un nombre largo ensanche la barra */
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.content {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Un nombre muy largo se corta con puntos suspensivos */
+.name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.content button {
+  flex-shrink: 0;
+}
+
+/* Desde 768px: al final del menú de la izquierda */
+@media (min-width: 768px) {
+  .bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: var(--nav-width);
+    padding: var(--space-md);
+    background: none;
+    border-bottom: 0;
+  }
+
+  .content {
+    flex-direction: column;
+    gap: var(--space-sm);
+    align-items: stretch;
+  }
+}
