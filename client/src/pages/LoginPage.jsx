@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router';
+import { Link, useLocation } from 'react-router';
 
 import Alert from '../components/Alert/Alert.jsx';
 import Button from '../components/Button/Button.jsx';
@@ -11,7 +11,6 @@ function LoginPage() {
   const { login } = useAuth();
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const navigate = useNavigate();
 
   // Correo de la cuenta recién creada, si el usuario viene del registro
   const { state } = useLocation();
@@ -27,8 +26,7 @@ function LoginPage() {
     setIsSubmitting(true);
 
     try {
-      await login(credentials);
-      navigate('/resumen', { replace: true });
+      await login(credentials); // con usuario, GuestRoute lleva a la pantalla que sigue
     } catch (err) {
       setError(err.message);
       setIsSubmitting(false);

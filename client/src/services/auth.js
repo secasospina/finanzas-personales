@@ -25,3 +25,15 @@ export async function login({ email, password }) {
 export async function logout() {
   await request('/auth/logout', { method: 'POST' });
 }
+
+// Devuelve el usuario de la sesión activa, o null si no hay sesión
+export async function getCurrentUser() {
+  try {
+    const { user } = await request('/auth/me');
+    return user;
+  } catch (error) {
+    // 401: no hay cookie o ya venció. No es una falla, solo falta iniciar sesión
+    if (error.status === 401) return null;
+    throw error;
+  }
+}

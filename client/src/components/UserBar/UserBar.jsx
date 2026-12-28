@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
 
 import { useAuth } from '../../context/AuthContext.js';
 import Alert from '../Alert/Alert.jsx';
@@ -11,15 +10,13 @@ function UserBar() {
   const { user, logout } = useAuth();
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const navigate = useNavigate();
 
   async function handleLogout() {
     setError('');
     setIsSubmitting(true);
 
     try {
-      await logout();
-      navigate('/login', { replace: true });
+      await logout(); // sin usuario, ProtectedRoute lleva a /login
     } catch (err) {
       // Si falla, la cookie sigue activa: hay que avisarle al usuario
       setError(err.message);
@@ -31,7 +28,7 @@ function UserBar() {
     <div className={styles.bar}>
       {error && <Alert>{error}</Alert>}
       <div className={styles.content}>
-        <span className={styles.name}>{user?.name}</span>
+        <span className={styles.name}>{user.name}</span>
         <Button variant="secondary" onClick={handleLogout} disabled={isSubmitting}>
           Cerrar sesión
         </Button>
