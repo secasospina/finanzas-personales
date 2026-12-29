@@ -24,11 +24,6 @@
   margin-top: var(--space-sm);
 }
 
-/* "diciembre de 2026" → "Diciembre de 2026" */
-.month::first-letter {
-  text-transform: uppercase;
-}
-
 /* Filas dentro de una sola tarjeta, separadas por una línea */
 .rows {
   margin: 0;
@@ -37,8 +32,8 @@
 }
 
 .rows li + li {
-  margin-top: var(--space-md);
-  padding-top: var(--space-md);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
   border-top: 1px solid var(--color-border);
 }
 

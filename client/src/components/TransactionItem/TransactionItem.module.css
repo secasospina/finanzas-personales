@@ -1,11 +1,31 @@
 .item {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+/* Es un botón, pero se ve como una fila de la lista */
+.row {
   display: flex;
   gap: var(--space-md);
   align-items: baseline;
   justify-content: space-between;
+  padding: var(--space-sm);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row:hover,
+.row[aria-expanded='true'] {
+  background: var(--color-background);
 }
 
 .info {
+  display: grid;
   min-width: 0; /* permite que el texto largo se parta */
   overflow-wrap: anywhere;
 }
@@ -31,4 +51,8 @@
 
 .expense {
   color: var(--color-expense);
+}
+
+.actions {
+  display: flex;
 }

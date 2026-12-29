@@ -1,8 +1,10 @@
 import { request } from './api.js';
 
-// Devuelve los movimientos del mes actual: { month: 'AAAA-MM', transactions: [...] }
-export async function getTransactions() {
-  return request('/transactions');
+// Devuelve los movimientos de un mes ('AAAA-MM')
+export async function getTransactions(month) {
+  const { transactions } = await request(`/transactions?month=${month}`);
+
+  return transactions;
 }
 
 // Crea un movimiento y lo devuelve.
@@ -11,4 +13,18 @@ export async function createTransaction(data) {
   const { transaction } = await request('/transactions', { method: 'POST', body: data });
 
   return transaction;
+}
+
+// Cambia solo los campos que recibe y devuelve el movimiento actualizado
+export async function updateTransaction(id, changes) {
+  const { transaction } = await request(`/transactions/${id}`, {
+    method: 'PATCH',
+    body: changes,
+  });
+
+  return transaction;
+}
+
+export async function deleteTransaction(id) {
+  await request(`/transactions/${id}`, { method: 'DELETE' });
 }

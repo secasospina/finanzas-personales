@@ -31,3 +31,11 @@ export function formatMonth(month) {
 export function getMonth(date) {
   return date.slice(0, 7);
 }
+
+// Suma o resta meses: addMonths('2026-12', 1) → '2027-01'
+export function addMonths(month, amount) {
+  const date = toUtcDate(`${month}-01`);
+  date.setUTCMonth(date.getUTCMonth() + amount);
+
+  return date.toISOString().slice(0, 7);
+}

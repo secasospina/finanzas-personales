@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Alert from '../Alert/Alert.jsx';
 import Button from '../Button/Button.jsx';
 import Card from '../Card/Card.jsx';
+import DeleteConfirmation from '../DeleteConfirmation/DeleteConfirmation.jsx';
 import styles from './ItemCard.module.css';
 
 // Tarjeta con acciones que comparten las fuentes y las categorías.
@@ -74,22 +75,12 @@ function ItemCard({ item, details, deleteQuestion, renderForm, onUpdate, onDelet
         </div>
 
         {mode === 'delete' ? (
-          <div className={styles.confirmation}>
-            <p>{deleteQuestion} No se puede deshacer.</p>
-            <div className={styles.confirmationActions}>
-              <Button variant="danger" onClick={handleDelete} disabled={isSubmitting}>
-                {isSubmitting ? 'Eliminando…' : 'Sí, eliminar'}
-              </Button>
-              <Button
-                variant="secondary"
-                onClick={() => changeMode('view')}
-                disabled={isSubmitting}
-                autoFocus
-              >
-                Cancelar
-              </Button>
-            </div>
-          </div>
+          <DeleteConfirmation
+            question={deleteQuestion}
+            onConfirm={handleDelete}
+            onCancel={() => changeMode('view')}
+            isSubmitting={isSubmitting}
+          />
         ) : (
           <div className={styles.actions}>
             <Button variant="text" onClick={() => changeMode('edit')} disabled={isSubmitting}>

@@ -1,0 +1,11 @@
+.confirmation {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  max-width: 480px;
+}
