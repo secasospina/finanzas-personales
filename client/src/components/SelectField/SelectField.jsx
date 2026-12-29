@@ -3,9 +3,18 @@ import { useId } from 'react';
 // Comparte los estilos de TextField para que todos los campos se vean igual
 import styles from '../TextField/TextField.module.css';
 
-// Lista desplegable con etiqueta.
+function renderOptions(options) {
+  return Object.entries(options).map(([value, text]) => (
+    <option key={value} value={value}>
+      {text}
+    </option>
+  ));
+}
+
+// Lista desplegable con etiqueta. Recibe las opciones de una de estas dos formas:
 // options: objeto { valor: 'Texto visible' }, ej: { monthly: 'Mensual' }
-function SelectField({ label, options, defaultValue = '', ...props }) {
+// groups: opciones separadas por títulos, ej: { Gustos: { id1: 'Ropa' } }
+function SelectField({ label, options = {}, groups = {}, defaultValue = '', ...props }) {
   const id = useId();
 
   return (
@@ -16,10 +25,11 @@ function SelectField({ label, options, defaultValue = '', ...props }) {
         <option value="" disabled>
           Selecciona una opción
         </option>
-        {Object.entries(options).map(([value, text]) => (
-          <option key={value} value={value}>
-            {text}
-          </option>
+        {renderOptions(options)}
+        {Object.entries(groups).map(([groupLabel, groupOptions]) => (
+          <optgroup key={groupLabel} label={groupLabel}>
+            {renderOptions(groupOptions)}
+          </optgroup>
         ))}
       </select>
     </div>

@@ -4,7 +4,7 @@ import Alert from '../Alert/Alert.jsx';
 import Button from '../Button/Button.jsx';
 import styles from './ItemForm.module.css';
 
-// Formulario con título, errores y botones que comparten las fuentes y las categorías.
+// Formulario con título, errores y botones que comparten fuentes, categorías y movimientos.
 // children: los campos
 // onSubmit: función async que recibe los valores de los campos y los guarda
 // onCancel: función que cierra el formulario
