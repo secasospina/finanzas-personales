@@ -1,3 +1,6 @@
+// Todas las rutas de la API empiezan con /api
+export const API_URL = '/api';
+
 // Error de la API, con el código HTTP por si una pantalla necesita distinguirlo
 export class ApiError extends Error {
   constructor(status, message) {
@@ -14,7 +17,7 @@ const CONNECTION_ERROR = 'No pudimos conectar con el servidor. Intenta de nuevo.
 export async function request(path, { method = 'GET', body } = {}) {
   let response;
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(`${API_URL}${path}`, {
       method,
       headers: body ? { 'Content-Type': 'application/json' } : undefined,
       body: body ? JSON.stringify(body) : undefined,

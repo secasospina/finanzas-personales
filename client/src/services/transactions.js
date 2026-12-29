@@ -1,4 +1,4 @@
-import { request } from './api.js';
+import { API_URL, request } from './api.js';
 
 // Devuelve los movimientos de un mes ('AAAA-MM')
 export async function getTransactions(month) {
@@ -27,4 +27,9 @@ export async function updateTransaction(id, changes) {
 
 export async function deleteTransaction(id) {
   await request(`/transactions/${id}`, { method: 'DELETE' });
+}
+
+// Dirección que descarga los movimientos de un mes en CSV
+export function getExportUrl(month) {
+  return `${API_URL}/transactions/export?month=${month}`;
 }

@@ -1,0 +1,13 @@
+/* Lo que un enlace necesita para verse como un botón */
+.link {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+/* Desde 768px: no ocupa todo el ancho */
+@media (min-width: 768px) {
+  .link {
+    justify-self: start;
+  }
+}

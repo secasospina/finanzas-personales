@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Alert from '../components/Alert/Alert.jsx';
 import Button from '../components/Button/Button.jsx';
 import Card from '../components/Card/Card.jsx';
+import DownloadLink from '../components/DownloadLink/DownloadLink.jsx';
 import MonthPicker from '../components/MonthPicker/MonthPicker.jsx';
 import TransactionForm from '../components/TransactionForm/TransactionForm.jsx';
 import TransactionItem from '../components/TransactionItem/TransactionItem.jsx';
@@ -11,6 +12,7 @@ import { getIncomeSources } from '../services/incomeSources.js';
 import {
   createTransaction,
   deleteTransaction,
+  getExportUrl,
   getTransactions,
   updateTransaction,
 } from '../services/transactions.js';
@@ -135,21 +137,24 @@ function TransactionsPage() {
     if (transactions.length === 0) return <p>No hay movimientos en este mes.</p>;
 
     return (
-      <Card>
-        <ul className={styles.rows}>
-          {transactions.map((transaction) => (
-            <li key={transaction.id}>
-              <TransactionItem
-                transaction={transaction}
-                sources={options.sources}
-                categories={options.categories}
-                onUpdate={handleUpdate}
-                onDelete={handleDelete}
-              />
-            </li>
-          ))}
-        </ul>
-      </Card>
+      <>
+        <Card>
+          <ul className={styles.rows}>
+            {transactions.map((transaction) => (
+              <li key={transaction.id}>
+                <TransactionItem
+                  transaction={transaction}
+                  sources={options.sources}
+                  categories={options.categories}
+                  onUpdate={handleUpdate}
+                  onDelete={handleDelete}
+                />
+              </li>
+            ))}
+          </ul>
+        </Card>
+        <DownloadLink href={getExportUrl(month)}>Exportar a CSV</DownloadLink>
+      </>
     );
   }
 
