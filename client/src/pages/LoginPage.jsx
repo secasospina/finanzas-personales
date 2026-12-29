@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router';
 
 import Alert from '../components/Alert/Alert.jsx';
 import Button from '../components/Button/Button.jsx';
+import PasswordField from '../components/PasswordField/PasswordField.jsx';
 import TextField from '../components/TextField/TextField.jsx';
 import { useAuth } from '../context/AuthContext.js';
 import styles from './AuthForm.module.css';
@@ -49,9 +50,8 @@ function LoginPage() {
           defaultValue={registeredEmail}
           required
         />
-        <TextField
+        <PasswordField
           label="Contraseña"
-          type="password"
           name="password"
           autoComplete="current-password"
           required

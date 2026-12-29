@@ -15,6 +15,22 @@
   font: inherit; /* 16px: evita que el iPhone haga zoom al escribir */
 }
 
+/* Permite ubicar contenido encima del input, a la derecha */
+.control {
+  position: relative;
+}
+
+.endContent {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+/* Espacio para que el texto no quede debajo del contenido */
+.withEndContent {
+  padding-right: 2.75rem;
+}
+
 .input[aria-invalid='true'] {
   border-color: var(--color-error);
 }
