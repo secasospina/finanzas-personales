@@ -1,0 +1,33 @@
+.page {
+  display: grid;
+  gap: var(--space-md);
+  max-width: 720px;
+}
+
+.page h1 {
+  margin: 0; /* el espacio ya lo pone "gap" */
+}
+
+.list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.name {
+  font-weight: 600;
+  overflow-wrap: anywhere; /* parte los nombres muy largos */
+}
+
+.details {
+  color: var(--color-text-muted);
+}
+
+/* Desde 768px: el botón no ocupa todo el ancho */
+@media (min-width: 768px) {
+  .page > button {
+    justify-self: start;
+  }
+}
