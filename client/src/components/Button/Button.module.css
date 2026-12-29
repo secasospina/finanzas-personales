@@ -30,3 +30,25 @@
 .secondary:hover:not(:disabled) {
   background: var(--color-primary-soft);
 }
+
+.danger {
+  background: var(--color-error);
+  border-color: var(--color-error);
+  color: var(--color-surface);
+}
+
+.danger:hover:not(:disabled) {
+  filter: brightness(0.85);
+}
+
+.text {
+  padding: var(--space-sm);
+  background: none;
+  border-color: transparent;
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+}
+
+.text:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+}

@@ -1,0 +1,41 @@
+.content {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.name {
+  font-weight: 600;
+  overflow-wrap: anywhere; /* parte los nombres muy largos */
+}
+
+.details {
+  color: var(--color-text-muted);
+}
+
+.badge {
+  margin-left: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-md);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+}
+
+/* El margen negativo alinea el texto de "Editar" con el nombre */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: calc(-1 * var(--space-sm));
+}
+
+.confirmation {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.confirmationActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  max-width: 480px;
+}

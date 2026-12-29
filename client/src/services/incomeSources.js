@@ -16,3 +16,19 @@ export async function createIncomeSource({ name, type, frequency }) {
 
   return incomeSource;
 }
+
+// Cambia solo los campos que recibe y devuelve la fuente actualizada
+// Ejemplo: updateIncomeSource(id, { is_active: false })
+export async function updateIncomeSource(id, changes) {
+  const { incomeSource } = await request(`/income-sources/${id}`, {
+    method: 'PATCH',
+    body: changes,
+  });
+
+  return incomeSource;
+}
+
+// Elimina una fuente. La API no lo permite si tiene movimientos
+export async function deleteIncomeSource(id) {
+  await request(`/income-sources/${id}`, { method: 'DELETE' });
+}

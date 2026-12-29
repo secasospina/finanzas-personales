@@ -3,9 +3,14 @@ import { useEffect, useState } from 'react';
 import Alert from '../components/Alert/Alert.jsx';
 import Button from '../components/Button/Button.jsx';
 import Card from '../components/Card/Card.jsx';
+import IncomeSourceCard from '../components/IncomeSourceCard/IncomeSourceCard.jsx';
 import IncomeSourceForm from '../components/IncomeSourceForm/IncomeSourceForm.jsx';
-import { FREQUENCY_LABELS, TYPE_LABELS } from '../constants/incomeSources.js';
-import { createIncomeSource, getIncomeSources } from '../services/incomeSources.js';
+import {
+  createIncomeSource,
+  deleteIncomeSource,
+  getIncomeSources,
+  updateIncomeSource,
+} from '../services/incomeSources.js';
 import styles from './IncomeSourcesPage.module.css';
 
 function IncomeSourcesPage() {
@@ -42,6 +47,19 @@ function IncomeSourcesPage() {
     setIsFormOpen(false);
   }
 
+  // Edita, activa o desactiva: cambia en la lista solo la fuente actualizada
+  async function handleUpdate(id, changes) {
+    const updatedSource = await updateIncomeSource(id, changes);
+
+    setSources((current) => current.map((source) => (source.id === id ? updatedSource : source)));
+  }
+
+  async function handleDelete(id) {
+    await deleteIncomeSource(id);
+
+    setSources((current) => current.filter((source) => source.id !== id));
+  }
+
   return (
     <div className={styles.page}>
       <h1>Fuentes de ingreso</h1>
@@ -65,12 +83,11 @@ function IncomeSourcesPage() {
             <ul className={styles.list}>
               {sources.map((source) => (
                 <li key={source.id}>
-                  <Card>
-                    <p className={styles.name}>{source.name}</p>
-                    <p className={styles.details}>
-                      {TYPE_LABELS[source.type]} · {FREQUENCY_LABELS[source.frequency]}
-                    </p>
-                  </Card>
+                  <IncomeSourceCard
+                    source={source}
+                    onUpdate={handleUpdate}
+                    onDelete={handleDelete}
+                  />
                 </li>
               ))}
             </ul>

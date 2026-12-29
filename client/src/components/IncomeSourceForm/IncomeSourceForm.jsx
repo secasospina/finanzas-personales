@@ -7,9 +7,10 @@ import SelectField from '../SelectField/SelectField.jsx';
 import TextField from '../TextField/TextField.jsx';
 import styles from './IncomeSourceForm.module.css';
 
+// source: fuente que se va a editar; sin ella, el formulario crea una nueva
 // onSubmit: función async que recibe { name, type, frequency } y guarda la fuente
 // onCancel: función que cierra el formulario
-function IncomeSourceForm({ onSubmit, onCancel }) {
+function IncomeSourceForm({ source, onSubmit, onCancel }) {
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -30,11 +31,31 @@ function IncomeSourceForm({ onSubmit, onCancel }) {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
-      <h2>Nueva fuente</h2>
+      <h2>{source ? 'Editar fuente' : 'Nueva fuente'}</h2>
       {error && <Alert>{error}</Alert>}
-      <TextField label="Nombre" name="name" maxLength={100} autoComplete="off" autoFocus required />
-      <SelectField label="Tipo" name="type" options={TYPE_LABELS} required />
-      <SelectField label="Frecuencia de pago" name="frequency" options={FREQUENCY_LABELS} required />
+      <TextField
+        label="Nombre"
+        name="name"
+        defaultValue={source?.name}
+        maxLength={100}
+        autoComplete="off"
+        autoFocus
+        required
+      />
+      <SelectField
+        label="Tipo"
+        name="type"
+        options={TYPE_LABELS}
+        defaultValue={source?.type}
+        required
+      />
+      <SelectField
+        label="Frecuencia de pago"
+        name="frequency"
+        options={FREQUENCY_LABELS}
+        defaultValue={source?.frequency}
+        required
+      />
       <div className={styles.actions}>
         <Button type="submit" disabled={isSubmitting}>
           {isSubmitting ? 'Guardando…' : 'Guardar'}

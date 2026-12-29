@@ -16,15 +16,6 @@
   list-style: none;
 }
 
-.name {
-  font-weight: 600;
-  overflow-wrap: anywhere; /* parte los nombres muy largos */
-}
-
-.details {
-  color: var(--color-text-muted);
-}
-
 /* Desde 768px: el botón no ocupa todo el ancho */
 @media (min-width: 768px) {
   .page > button {

@@ -5,6 +5,11 @@
   box-sizing: border-box;
 }
 
+/* Al enfocar un elemento, lo deja por encima del menú de abajo */
+html {
+  scroll-padding-bottom: calc(var(--nav-height) + var(--space-md));
+}
+
 body {
   margin: 0;
   background: var(--color-background);
