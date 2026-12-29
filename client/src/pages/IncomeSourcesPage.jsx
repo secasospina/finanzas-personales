@@ -11,7 +11,7 @@ import {
   getIncomeSources,
   updateIncomeSource,
 } from '../services/incomeSources.js';
-import styles from './IncomeSourcesPage.module.css';
+import styles from './ListPage.module.css';
 
 function IncomeSourcesPage() {
   const [sources, setSources] = useState(null); // null: todavía no han llegado

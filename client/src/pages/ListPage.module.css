@@ -1,3 +1,4 @@
+/* Estilos que comparten las pantallas de fuentes y categorías */
 .page {
   display: grid;
   gap: var(--space-md);
@@ -14,6 +15,13 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Cada grupo de categorías, con su título */
+.group {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
 }
 
 /* Desde 768px: el botón no ocupa todo el ancho */
