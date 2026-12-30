@@ -3,9 +3,12 @@ import { Link } from 'react-router';
 
 import Alert from '../components/Alert/Alert.jsx';
 import BalanceCard from '../components/BalanceCard/BalanceCard.jsx';
+import Button from '../components/Button/Button.jsx';
 import Card from '../components/Card/Card.jsx';
+import GoalsForm from '../components/GoalsForm/GoalsForm.jsx';
 import GroupMeter from '../components/GroupMeter/GroupMeter.jsx';
 import MonthPicker from '../components/MonthPicker/MonthPicker.jsx';
+import { updateGoals } from '../services/goals.js';
 import { getSummary } from '../services/summary.js';
 import { getMonth, getToday } from '../utils/dates.js';
 import { formatMoney, formatPercent } from '../utils/money.js';
@@ -16,6 +19,7 @@ function SummaryPage() {
   const [month, setMonth] = useState(() => getMonth(getToday()));
   const [summary, setSummary] = useState(null); // null: todavía no ha llegado
   const [error, setError] = useState('');
+  const [isGoalsFormOpen, setIsGoalsFormOpen] = useState(false);
 
   // El resumen se pide de nuevo cada vez que cambia el mes
   useEffect(() => {
@@ -40,7 +44,35 @@ function SummaryPage() {
   function changeMonth(newMonth) {
     setSummary(null);
     setError('');
+    setIsGoalsFormOpen(false);
     setMonth(newMonth);
+  }
+
+  // Guarda las metas y pide el resumen otra vez, porque la API recalcula los montos
+  async function handleSaveGoals(goals) {
+    await updateGoals(goals);
+    const data = await getSummary(month);
+
+    // Si el mes cambió mientras se guardaba, este resumen ya no es el que se muestra
+    setSummary((current) => (current?.month === data.month ? data : current));
+    setIsGoalsFormOpen(false);
+  }
+
+  function renderGoalsForm() {
+    // De la lista de grupos a { needs: 50, wants: 30, savings: 20 }
+    const initialGoals = Object.fromEntries(
+      summary.groups.map(({ group, goal_pct: goalPct }) => [group, goalPct]),
+    );
+
+    return (
+      <Card>
+        <GoalsForm
+          initialGoals={initialGoals}
+          onSubmit={handleSaveGoals}
+          onCancel={() => setIsGoalsFormOpen(false)}
+        />
+      </Card>
+    );
   }
 
   function renderGroups() {
@@ -92,7 +124,16 @@ function SummaryPage() {
       {summary && (
         <>
           <BalanceCard summary={summary} />
-          {renderGroups()}
+          {isGoalsFormOpen ? (
+            renderGoalsForm()
+          ) : (
+            <>
+              {renderGroups()}
+              <Button variant="secondary" onClick={() => setIsGoalsFormOpen(true)}>
+                Cambiar metas
+              </Button>
+            </>
+          )}
         </>
       )}
     </div>

@@ -1,0 +1,12 @@
+.complete,
+.incomplete {
+  font-weight: 600;
+}
+
+.complete {
+  color: var(--color-success);
+}
+
+.incomplete {
+  color: var(--color-error);
+}
