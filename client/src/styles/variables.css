@@ -21,11 +21,20 @@
   --color-success: #1e7145;
   --color-success-soft: #e0f2e7;
 
+  /* Grupos de gasto: tono fuerte para la barra y pastel para su fondo */
+  --color-needs: #4f74cc;
+  --color-needs-soft: #dfe7f8;
+  --color-wants: #b8731a;
+  --color-wants-soft: #f8e8cf;
+  --color-savings: #1f9474;
+  --color-savings-soft: #d3efe5;
+
   /* Tipografía */
   --font-family: system-ui, sans-serif;
   --font-size-sm: 0.8125rem;
   --font-size-md: 1rem;
   --font-size-lg: 1.5rem;
+  --font-size-xl: 2.25rem;
 
   /* Espacios */
   --space-xs: 0.25rem;

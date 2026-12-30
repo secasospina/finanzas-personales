@@ -1,0 +1,31 @@
+.card {
+  padding: var(--space-lg);
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-lg);
+  color: var(--color-primary-dark);
+}
+
+.available {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.details {
+  display: grid;
+  gap: var(--space-xs);
+  margin: var(--space-md) 0 0;
+}
+
+.details div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-md);
+  justify-content: space-between;
+}
+
+.details dd {
+  margin: 0;
+  font-weight: 600;
+}

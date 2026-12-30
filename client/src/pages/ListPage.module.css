@@ -1,4 +1,4 @@
-/* Estilos que comparten las pantallas de fuentes, categorías y movimientos */
+/* Estilos que comparten las pantallas con menú */
 .page {
   display: grid;
   gap: var(--space-md);
