@@ -1,3 +1,4 @@
+const { attachDatabasePool } = require('@vercel/functions');
 const { Pool, types } = require('pg');
 
 if (!process.env.DATABASE_URL) {
@@ -18,5 +19,9 @@ types.setTypeParser(DATE_OID, (value) => value);
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
 });
+
+// En Vercel, cierra las conexiones sin uso antes de que la función se duerma.
+// En el computador no cambia nada
+attachDatabasePool(pool);
 
 module.exports = pool;

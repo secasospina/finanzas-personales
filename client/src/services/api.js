@@ -11,6 +11,7 @@ export class ApiError extends Error {
 }
 
 const CONNECTION_ERROR = 'No pudimos conectar con el servidor. Intenta de nuevo.';
+const TOO_MANY_REQUESTS_ERROR = 'Demasiados intentos. Espera unos minutos y vuelve a intentar.';
 
 // Hace una petición a la API y devuelve los datos; si algo falla, lanza ApiError
 // Ejemplo: request('/auth/register', { method: 'POST', body: { name, email, password } })
@@ -26,6 +27,9 @@ export async function request(path, { method = 'GET', body } = {}) {
     // fetch solo falla cuando no hay conexión
     throw new ApiError(0, CONNECTION_ERROR);
   }
+
+  // 429: el límite de intentos de Vercel frenó la petición antes de llegar a nuestra API
+  if (response.status === 429) throw new ApiError(429, TOO_MANY_REQUESTS_ERROR);
 
   // 204: todo salió bien, pero no hay datos que leer
   if (response.status === 204) return null;
